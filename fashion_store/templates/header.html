@@ -1,0 +1,152 @@
+<nav class="bg-black shadow-md">
+  <div class="container mx-auto px-4 py-2 flex items-center justify-between">
+    <!-- Logo -->
+    <div class="flex items-center">
+      <a
+        href="/"
+        class="text-2xl font-bold text-white transition-transform transform hover:scale-110"
+        ><i class="bi bi-shop"></i> Kudio</a
+      >
+    </div>
+
+    <!-- Hamburger Menu Icon for mobile -->
+    <div class="block lg:hidden">
+      <button id="nav-toggle" class="text-white focus:outline-none">
+        <i class="bi bi-list text-2xl"></i>
+      </button>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="hidden lg:flex items-center w-full max-w-md">
+      <form action="{% url 'search' %}" method="POST">
+        {% csrf_token %}
+        <input
+          type="text"
+          class="form-input px-4 w-80 py-2 border-black"
+          placeholder="Search for clothes"
+          name="search"
+        />
+
+        <button
+          type="submit"
+          class="p-2 bg-yellow-400 text-black hover:bg-yellow-600"
+        >
+          Search
+        </button>
+      </form>
+    </div>
+
+    <!-- Navigation Links -->
+    <div id="nav-links" class="hidden lg:flex items-center space-x-6">
+      <a
+        href="{% url 'all' %}"
+        class="text-white transition-transform transform hover:scale-110 hover:text-slate-300"
+        >All</a
+      >
+      <a
+        href="{% url 'category' 'Men' %}"
+        class="text-white transition-transform transform hover:scale-110 hover:text-slate-300"
+        >Men</a
+      >
+      <a
+        href="{% url 'category' 'Women' %}"
+        class="text-white transition-transform transform hover:scale-110 hover:text-slate-300"
+        >Women</a
+      >
+      <a
+        href="{% url 'category' 'Kids' %}"
+        class="text-white transition-transform transform hover:scale-110 hover:text-slate-300"
+        >Kids</a
+      >
+      <a
+        href="{% url 'category' 'Home&Kitchen' %}"
+        class="text-white transition-transform transform hover:scale-110 hover:text-slate-300"
+        >Home & Kitchen</a
+      >
+      {% if user.is_authenticated %}
+      <a
+        href="#"
+        class="text-white transition-transform transform hover:scale-110 hover:text-slate-300"
+        >Profile</a
+      >
+      <a
+        href="/logout"
+        class="text-white transition-transform transform hover:scale-110 hover:text-slate-300"
+        >Logout</a
+      >
+      <p class="text-white font-bold">Welcome, {{ user.username }}!</p>
+      {% else %}
+
+      <a
+        href="/register/"
+        class="text-white transition-transform transform hover:scale-110 hover:text-slate-300"
+        >Register</a
+      >
+      <a
+        href="/login_user/"
+        class="text-white transition-transform transform hover:scale-110 hover:text-slate-300"
+        >Login</a
+      >
+      {% endif %}
+      <a
+        href="/cart_summary/"
+        class="p-1 bg-yellow-400 text-black rounded-md hover:bg-yellow-600 transition-transform transform hover:scale-110"
+        ><i class="bi bi-bag"></i> Cart</a
+      >
+    </div>
+  </div>
+
+  <!-- Dropdown Menu for Mobile -->
+  <div id="nav-dropdown" class="lg:hidden hidden bg-black p-4">
+    <a
+      href="{% url 'all' %}"
+      class="block text-white py-2 transition-transform transform hover:scale-110 hover:text-slate-300"
+      >All</a
+    >
+    <a
+      href="{% url 'category' 'Men' %}"
+      class="block text-white py-2 transition-transform transform hover:scale-110 hover:text-slate-300"
+      >Men</a
+    >
+    <a
+      href="{% url 'category' 'Women' %}"
+      class="block text-white py-2 transition-transform transform hover:scale-110 hover:text-slate-300"
+      >Women</a
+    >
+    <a
+      href="{% url 'category' 'Kids' %}"
+      class="block text-white py-2 transition-transform transform hover:scale-110 hover:text-slate-300"
+      >Kids</a
+    >
+    <a
+      href="{% url 'category' 'Home&Kitchen' %}"
+      class="block text-white py-2 transition-transform transform hover:scale-110 hover:text-slate-300"
+      >Home & Kitchen</a
+    >
+    <a
+      href="/register/"
+      class="block text-white py-2 transition-transform transform hover:scale-110 hover:text-slate-300"
+      >Register</a
+    >
+    <a
+      href="/login/"
+      class="block text-white py-2 transition-transform transform hover:scale-110 hover:text-slate-300"
+      >Login</a
+    >
+    <a
+      href="/cart_summary/"
+      class="block p-1 bg-yellow-400 text-black rounded-md hover:bg-yellow-600 transition-transform transform hover:scale-110 mt-2 w-1/6"
+      ><i class="bi bi-bag"></i> Cart</a
+    >
+  </div>
+</nav>
+
+<script>
+  const navToggle = document.getElementById("nav-toggle");
+  const navLinks = document.getElementById("nav-links");
+  const navDropdown = document.getElementById("nav-dropdown");
+
+  navToggle.addEventListener("click", () => {
+    navDropdown.classList.toggle("hidden");
+  });
+</script>

@@ -1,0 +1,158 @@
+{% extends 'base.html' %}
+<!--  -->
+{% load static %}
+<!--  -->
+{% block content %}
+<style>
+  .carousel-item {
+    display: none;
+  }
+  .carousel-item.active {
+    display: block;
+  }
+</style>
+<div class="container mx-auto">
+  <div class="relative">
+    <!-- Carousel -->
+    <div id="carousel" class="carousel relative w-full overflow-hidden">
+      <div class="carousel-item active w-full">
+        <img
+          src="{% static 'banner1.jpg' %}"
+          alt="Image 1"
+          class="w-full object-cover"
+        />
+      </div>
+      <div class="carousel-item w-full">
+        <img
+          src="{% static 'banner2.jpg' %}"
+          alt="Image 2"
+          class="w-full object-cover"
+        />
+      </div>
+      <div class="carousel-item w-full">
+        <img
+          src="{% static 'banner3.jpg' %}"
+          alt="Image 3"
+          class="w-full object-cover"
+        />
+      </div>
+    </div>
+
+    <!-- Carousel Controls -->
+    <button
+      id="prev"
+      class="absolute top-1/2 transform -translate-y-1/2 left-0 bg-black bg-opacity-50 text-white p-2"
+    >
+      <i class="bi bi-chevron-left"></i>
+    </button>
+    <button
+      id="next"
+      class="absolute top-1/2 transform -translate-y-1/2 right-0 bg-black bg-opacity-50 text-white p-2"
+    >
+      <i class="bi bi-chevron-right"></i>
+    </button>
+  </div>
+
+  <script>
+    const carouselItems = document.querySelectorAll(".carousel-item");
+    let currentIndex = 0;
+
+    function showItem(index) {
+      carouselItems.forEach((item, i) => {
+        item.classList.toggle("active", i === index);
+        item.style.display = i === index ? "block" : "none";
+      });
+    }
+
+    document.getElementById("next").addEventListener("click", () => {
+      currentIndex = (currentIndex + 1) % carouselItems.length;
+      showItem(currentIndex);
+    });
+
+    document.getElementById("prev").addEventListener("click", () => {
+      currentIndex =
+        (currentIndex - 1 + carouselItems.length) % carouselItems.length;
+      showItem(currentIndex);
+    });
+
+    // Auto-slide every 5 seconds
+    setInterval(() => {
+      currentIndex = (currentIndex + 1) % carouselItems.length;
+      showItem(currentIndex);
+    }, 5000);
+
+    // Initialize the carousel
+    showItem(currentIndex);
+  </script>
+</div>
+<div class="container mx-auto mt-8">
+  <h3 class="text-2xl font-semibold mb-6 text-center">Categories</h3>
+  <div
+    class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"
+  >
+    <div class="bg-white p-6 rounded-lg shadow-md flex flex-col items-center">
+      <a href="{% url 'category' 'Men' %}" class="text-center">
+        <img
+          src="{% static 'men.jpg' %}"
+          alt="Category 1"
+          class="w-48 h-48 mb-4"
+        />
+        <h3 class="text-lg font-semibold">Men</h3>
+      </a>
+    </div>
+    <div class="bg-white p-4 rounded-lg shadow-md flex flex-col items-center">
+      <a href="{% url 'category' 'Women' %}" class="text-center">
+        <img
+          src="{% static 'women.jpg' %}"
+          alt="Category 2"
+          class="w-48 h-48 mb-4"
+        />
+        <h3 class="text-lg font-semibold">Women</h3>
+      </a>
+    </div>
+    <div class="bg-white p-4 rounded-lg shadow-md flex flex-col items-center">
+      <a href="{% url 'category' 'Kids' %}" class="text-center">
+        <img
+          src="{% static 'kids.webp' %}"
+          alt="Category 3"
+          class="w-48 h-48 mb-4"
+        />
+        <h3 class="text-lg font-semibold">Kids</h3>
+      </a>
+    </div>
+    <div class="bg-white p-4 rounded-lg shadow-md flex flex-col items-center">
+      <a href="{% url 'category' 'Home&Kitchen' %}" class="text-center">
+        <img
+          src="{% static 'home.webp' %}"
+          alt="Category 4"
+          class="w-48 h-48 mb-4"
+        />
+        <h3 class="text-lg font-semibold">Home & Kitchen</h3>
+      </a>
+    </div>
+  </div>
+</div>
+<script>
+  let currentSlide = 0;
+  const slides = document.querySelectorAll(".carousel-item");
+
+  function showSlide(index) {
+    slides.forEach((slide, i) => {
+      slide.classList.remove("active");
+      if (i === index) {
+        slide.classList.add("active");
+      }
+    });
+  }
+
+  function nextSlide() {
+    currentSlide = (currentSlide + 1) % slides.length;
+    showSlide(currentSlide);
+  }
+
+  function prevSlide() {
+    currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+    showSlide(currentSlide);
+  }
+</script>
+{% endblock %}

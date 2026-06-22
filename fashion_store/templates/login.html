@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+<!--  -->
+{% block content %}
+<div class="bg-gray-100 flex items-center justify-center min-h-screen">
+  <div class="w-full max-w-sm bg-white rounded-lg shadow-md p-8">
+    {% if messages %}
+    <ul class="text-center">
+      {% for message in messages %}
+      <li>{{ message }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+    <h2 class="text-2xl font-semibold text-center text-gray-700">Login</h2>
+    <form class="mt-6" method="post">
+      {% csrf_token %}
+      <div class="mb-4">
+        <label class="block text-gray-700 text-sm font-bold mb-2">
+          Username
+        </label>
+        <input
+          name="username"
+          type="text"
+          placeholder="Enter your email"
+          class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring focus:border-blue-300"
+        />
+      </div>
+      <div class="mb-6">
+        <label
+          class="block text-gray-700 text-sm font-bold mb-2"
+          for="password"
+        >
+          Password
+        </label>
+        <input
+          name="password"
+          type="password"
+          placeholder="Enter your password"
+          class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring focus:border-blue-300"
+        />
+      </div>
+      <div class="flex items-center justify-between">
+        <div class="flex items-center">
+          <input
+            id="remember-me"
+            type="checkbox"
+            class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+          />
+          <label for="remember-me" class="ml-2 block text-sm text-gray-900">
+            Remember me
+          </label>
+        </div>
+        <a href="/change_password" class="text-sm text-blue-500 hover:underline"
+          >Change password?</a
+        >
+      </div>
+      <div class="mt-6">
+        <button
+          type="submit"
+          class="w-full bg-yellow-400 py-2 px-4 rounded-md hover:text-white hover:bg-black focus:outline-none focus:bg-blue-600"
+        >
+          Login
+        </button>
+      </div>
+    </form>
+    <p class="mt-6 text-center text-gray-500 text-sm">
+      Don’t have an account?
+      <a href="/register" class="text-blue-500 hover:underline">Register</a>.
+    </p>
+  </div>
+</div>
+{% endblock %}
